@@ -1,0 +1,74 @@
+/* Background gradient ala Vercel */
+.login-page {
+  background: linear-gradient(135deg, #667eea, #764ba2, #ff6a00, #ee0979);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+
+/* Animasi biar gradient bergerak */
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Card transparan elegan */
+.login-card {
+  max-width: 400px;
+  backdrop-filter: blur(12px);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+}
+
+.sidebar {
+  transition: all 0.3s;
+}
+
+.card {
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.nav-link.active {
+  font-weight: 600;
+}
+
+.table {
+  font-size: 0.9rem;
+}
+
+.table th {
+  border-top: none;
+  font-weight: 600;
+}
+
+.alert {
+  border-radius: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100% !important;
+    min-height: auto !important;
+  }
+  
+  .flex-grow-1 {
+    width: 100%;
+  }
+}
