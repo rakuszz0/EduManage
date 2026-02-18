@@ -1,14 +1,31 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useState } from "react";
+import api from "../../config/api";
 
 const Register = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    login("user"); 
-    navigate("/dashboard");
+    setError("");
+    try {
+      await api.auth.register({ name, email, username, password });
+      const u = await login(username, password);
+      if (u.role === "admin") {
+        navigate("/admin/dashboard");
+      } else {
+        navigate("/teacher/dashboard");
+      }
+    } catch (err) {
+      setError("Registrasi gagal. Mohon periksa data.");
+    }
   };
 
   return (
@@ -20,20 +37,35 @@ const Register = () => {
             type="text"
             className="form-control mb-3"
             placeholder="Nama Lengkap"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             required
           />
           <input
             type="email"
             className="form-control mb-3"
             placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="text"
+            className="form-control mb-3"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
             required
           />
           <input
             type="password"
             className="form-control mb-3"
             placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             required
           />
+          {error && <div className="alert alert-danger py-2">{error}</div>}
           <button type="submit" className="btn btn-success w-100 rounded-pill">
             Daftar
           </button>

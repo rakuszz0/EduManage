@@ -1,14 +1,27 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import { useState } from "react";
 
 const Login = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    login("user");
-    navigate("/dashboard");
+    setError("");
+    try {
+      const u = await login(username, password);
+      if (u.role === "admin") {
+        navigate("/admin/dashboard");
+      } else {
+        navigate("/teacher/dashboard");
+      }
+    } catch (err) {
+      setError("Login gagal. Periksa username/password.");
+    }
   };
 
   return (
@@ -16,8 +29,23 @@ const Login = () => {
       <div className="auth-card p-5 rounded-4 shadow-lg bg-white bg-opacity-75">
         <h2 className="fw-bold mb-4 text-center">Login</h2>
         <form onSubmit={handleSubmit}>
-          <input type="email" className="form-control mb-3" placeholder="Email" required />
-          <input type="password" className="form-control mb-3" placeholder="Password" required />
+          <input
+            type="text"
+            className="form-control mb-3"
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            className="form-control mb-3"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          {error && <div className="alert alert-danger py-2">{error}</div>}
           <button type="submit" className="btn btn-primary w-100 rounded-pill">Login</button>
         </form>
         <p className="mt-3 text-center">
